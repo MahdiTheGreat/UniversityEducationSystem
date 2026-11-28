@@ -1,0 +1,297 @@
+@prefix : <http://www.semanticweb.org/university/> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix xml: <http://www.w3.org/XML/1998/namespace> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@base <http://www.semanticweb.org/university/> .
+
+#Mahdi Afarideh
+#Sarah Mc Shane
+#Group 21
+
+
+<http://www.semanticweb.org/university> rdf:type owl:Ontology .
+
+#################################################################
+#    Object Properties
+#################################################################
+
+###  http://www.semanticweb.org/university#definedFor
+:definedFor rdf:type owl:ObjectProperty ;
+            rdfs:domain :CourseOffering ;
+            rdfs:range :Course .
+
+
+###  http://www.semanticweb.org/university#specifiedFor
+:specifiedFor rdf:type owl:ObjectProperty ;
+              rdfs:domain :Enrolment ;
+              rdfs:range :Programme .
+
+
+###  http://www.semanticweb.org/university/allocatedTo
+:allocatedTo rdf:type owl:ObjectProperty ;
+             rdfs:domain :TeacherCourseHours ;
+             rdfs:range :CourseInstance .
+
+
+###  http://www.semanticweb.org/university/appliesTo
+:appliesTo rdf:type owl:ObjectProperty ;
+           rdfs:domain :Registration ;
+           rdfs:range :CourseInstance .
+
+
+###  http://www.semanticweb.org/university/belongsTo
+:belongsTo rdf:type owl:ObjectProperty ;
+           rdfs:domain :Division ;
+           rdfs:range :Department .
+
+
+###  http://www.semanticweb.org/university/designedBy
+:designedBy rdf:type owl:ObjectProperty ;
+            rdfs:domain :Programme ;
+            rdfs:range :Department .
+
+
+###  http://www.semanticweb.org/university/directs
+:directs rdf:type owl:ObjectProperty ;
+         rdfs:domain :SeniorTeacher ;
+         rdfs:range :Programme .
+
+
+###  http://www.semanticweb.org/university/givenBy
+:givenBy rdf:type owl:ObjectProperty ;
+         rdfs:domain :CourseOffering ;
+         rdfs:range :Programme .
+
+
+###  http://www.semanticweb.org/university/granted
+:granted rdf:type owl:ObjectProperty ;
+         rdfs:domain :Student ;
+         rdfs:range :Enrolment .
+
+
+###  http://www.semanticweb.org/university/isExaminerOf
+:isExaminerOf rdf:type owl:ObjectProperty ;
+              rdfs:domain :SeniorTeacher ;
+              rdfs:range :CourseInstance .
+
+
+###  http://www.semanticweb.org/university/isOwnedBy
+:isOwnedBy rdf:type owl:ObjectProperty ;
+           rdfs:domain :Course ;
+           rdfs:range :Programme .
+
+
+###  http://www.semanticweb.org/university/madeFor
+:madeFor rdf:type owl:ObjectProperty ;
+         rdfs:domain :Registration ;
+         rdfs:range :Student .
+
+
+###  http://www.semanticweb.org/university/overseenBy
+:overseenBy rdf:type owl:ObjectProperty ;
+            rdfs:domain :Course ;
+            rdfs:range :Division .
+
+
+###  http://www.semanticweb.org/university/plannedFor
+:plannedFor rdf:type owl:ObjectProperty ;
+            rdfs:domain :CourseInstance ;
+            rdfs:range :Course .
+
+
+###  http://www.semanticweb.org/university/worksIn
+:worksIn rdf:type owl:ObjectProperty ;
+         rdfs:domain :Teacher ;
+         rdfs:range :Division .
+
+
+#################################################################
+#    Data properties
+#################################################################
+
+###  http://www.semanticweb.org/university/hasAcademicYear
+:hasAcademicYear rdf:type owl:DatatypeProperty ;
+                 rdfs:domain :Enrolment ,
+                             :CourseInstance ,
+                             :CourseOffering ;
+                 rdfs:range xsd:string .
+
+
+###  http://www.semanticweb.org/university/hasAssignedHours
+:hasAssignedHours rdf:type owl:DatatypeProperty ;
+                  rdfs:domain :TeacherCourseHours ;
+                  rdfs:range xsd:int .
+
+
+###  http://www.semanticweb.org/university/hasAssistantHours
+:hasAssistantHours rdf:type owl:DatatypeProperty ;
+                   rdfs:domain :CourseInstance ;
+                   rdfs:range xsd:int .
+
+
+###  http://www.semanticweb.org/university/hasCourseCode
+:hasCourseCode rdf:type owl:DatatypeProperty ;
+               rdfs:domain :Course ;
+               rdfs:range xsd:string .
+
+
+###  http://www.semanticweb.org/university/hasCourseType
+:hasCourseType rdf:type owl:DatatypeProperty ;
+               rdfs:domain :CourseInstance ;
+               rdfs:range xsd:string .
+
+
+###  http://www.semanticweb.org/university/hasCredits
+:hasCredits rdf:type owl:DatatypeProperty ;
+            rdfs:domain :Course ;
+            rdfs:range xsd:float .
+
+
+###  http://www.semanticweb.org/university/hasDepartmentID
+:hasDepartmentID rdf:type owl:DatatypeProperty ;
+                 rdfs:domain :Department ;
+                 rdfs:range xsd:string .
+
+
+###  http://www.semanticweb.org/university/hasGrade
+:hasGrade rdf:type owl:DatatypeProperty ;
+          rdfs:domain :Registration ;
+          rdfs:range xsd:int .
+
+
+###  http://www.semanticweb.org/university/hasGraduated
+:hasGraduated rdf:type owl:DatatypeProperty ;
+              rdfs:domain :Enrolment ;
+              rdfs:range xsd:boolean .
+
+
+###  http://www.semanticweb.org/university/hasID
+:hasID rdf:type owl:DatatypeProperty ;
+       rdfs:domain :Student ,
+                   :Teacher ;
+       rdfs:range xsd:string .
+
+
+###  http://www.semanticweb.org/university/hasLevel
+:hasLevel rdf:type owl:DatatypeProperty ;
+          rdfs:domain :Course ;
+          rdfs:range xsd:string .
+
+
+###  http://www.semanticweb.org/university/hasName
+:hasName rdf:type owl:DatatypeProperty ;
+         rdfs:subPropertyOf owl:topDataProperty ;
+         rdfs:domain :Course ,
+                     :Department ,
+                     :Division ,
+                     :Programme ,
+                     :Student ,
+                     :Teacher ;
+         rdfs:range xsd:string .
+
+
+###  http://www.semanticweb.org/university/hasNumStudent
+:hasNumStudent rdf:type owl:DatatypeProperty ;
+               rdfs:domain :CourseInstance ;
+               rdfs:range xsd:int .
+
+
+###  http://www.semanticweb.org/university/hasProgrammeCode
+:hasProgrammeCode rdf:type owl:DatatypeProperty ;
+                  rdfs:domain :Programme ;
+                  rdfs:range xsd:string .
+
+
+###  http://www.semanticweb.org/university/hasReportedHours
+:hasReportedHours rdf:type owl:DatatypeProperty ;
+                  rdfs:domain :TeacherCourseHours ;
+                  rdfs:range xsd:int .
+
+
+###  http://www.semanticweb.org/university/hasSeniorHours
+:hasSeniorHours rdf:type owl:DatatypeProperty ;
+                rdfs:domain :CourseInstance ;
+                rdfs:range xsd:int .
+
+
+###  http://www.semanticweb.org/university/hasStatus
+:hasStatus rdf:type owl:DatatypeProperty ;
+           rdfs:domain :Registration ;
+           rdfs:range xsd:string ;
+           rdfs:comment "# status is one of: “not started”, “registered”, “completed”, “withdrawn”." .
+
+
+###  http://www.semanticweb.org/university/hasStudyPeriod
+:hasStudyPeriod rdf:type owl:DatatypeProperty ;
+                rdfs:domain :CourseInstance ;
+                rdfs:range xsd:int .
+
+
+###  http://www.semanticweb.org/university/hasStudyYear
+:hasStudyYear rdf:type owl:DatatypeProperty ;
+              rdfs:domain :CourseInstance ;
+              rdfs:range xsd:int .
+
+
+###  http://www.semanticweb.org/university/hasTeacherType
+:hasTeacherType rdf:type owl:DatatypeProperty ;
+                rdfs:domain :Teacher ;
+                rdfs:range xsd:string .
+
+
+#################################################################
+#    Classes
+#################################################################
+
+###  http://www.semanticweb.org/university#Enrolment
+:Enrolment rdf:type owl:Class .
+
+
+###  http://www.semanticweb.org/university/Course
+:Course rdf:type owl:Class .
+
+
+###  http://www.semanticweb.org/university/CourseInstance
+:CourseInstance rdf:type owl:Class .
+
+
+###  http://www.semanticweb.org/university/CourseOffering
+:CourseOffering rdf:type owl:Class .
+
+
+###  http://www.semanticweb.org/university/Department
+:Department rdf:type owl:Class .
+
+
+###  http://www.semanticweb.org/university/Division
+:Division rdf:type owl:Class .
+
+
+###  http://www.semanticweb.org/university/Programme
+:Programme rdf:type owl:Class .
+
+
+###  http://www.semanticweb.org/university/Registration
+:Registration rdf:type owl:Class .
+
+
+###  http://www.semanticweb.org/university/SeniorTeacher
+:SeniorTeacher rdf:type owl:Class ;
+               rdfs:subClassOf :Teacher .
+
+
+###  http://www.semanticweb.org/university/Student
+:Student rdf:type owl:Class .
+
+
+###  http://www.semanticweb.org/university/Teacher
+:Teacher rdf:type owl:Class .
+
+
+###  http://www.semanticweb.org/university/TeacherCourseHours
+:TeacherCourseHours rdf:type owl:Class .
+
+
+###  Generated by the OWL API (version 4.5.26.2023-07-17T20:34:13Z) https://github.com/owlcs/owlapi
